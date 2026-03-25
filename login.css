@@ -1,0 +1,43 @@
+/* Background */
+body.login-bg {
+    min-height: 100vh;
+    margin: 0;
+
+    background-image: url('../images/hospital-login-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    position: relative;
+}
+
+/* Dark overlay */
+body.login-bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+}
+
+/* Login card */
+.login-overlay {
+    position: relative;
+    z-index: 1;
+
+    backdrop-filter: blur(5px);
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+}
+
+/* Mobile fix */
+@media (max-width: 575.98px) {
+    body.login-bg {
+        background-attachment: scroll;
+    }
+}
